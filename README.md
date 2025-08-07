@@ -58,6 +58,30 @@ npm run preview
 npm run lint
 ```
 
+## Deployment
+
+### Netlify
+
+This project is configured for deployment on Netlify with the following files:
+
+- `public/_redirects`: Handles SPA routing
+- `netlify.toml`: Build configuration
+
+To deploy:
+
+1. Connect your repository to Netlify
+2. Set build command: `npm run build`
+3. Set publish directory: `dist`
+4. Deploy!
+
+### Other Platforms
+
+For other platforms, ensure you have proper SPA routing configuration:
+
+- **Vercel**: Automatic SPA support
+- **GitHub Pages**: Add `basename` to Router
+- **Firebase Hosting**: Add `rewrites` in `firebase.json`
+
 ## Section Documentation
 
 ### 1. Interactive Dashboard (`/`)
