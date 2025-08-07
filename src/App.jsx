@@ -1,11 +1,25 @@
-import './App.css'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Suspense, lazy } from 'react';
+import Navigation from './components/UI/Navigation';
+import './styles/App.css';
+
+const Dashboard = lazy(() => import('./components/Dashboard'));
+const Transactions = lazy(() => import('./components/Transactions'));
 
 function App() {
   return (
-    <div className="App">
-      <h1>Empty project</h1>
-    </div>
-  )
+    <Router>
+      <div className="App">
+        <Navigation />
+        <Suspense fallback={<div className="loading">Loading...</div>}>
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/transactions" element={<Transactions />} />
+          </Routes>
+        </Suspense>
+      </div>
+    </Router>
+  );
 }
 
-export default App
+export default App;
