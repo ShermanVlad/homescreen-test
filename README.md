@@ -66,13 +66,20 @@ This project is configured for deployment on Netlify with the following files:
 
 - `public/_redirects`: Handles SPA routing
 - `netlify.toml`: Build configuration
+- `_redirects`: Alternative redirect file in root
 
 To deploy:
 
 1. Connect your repository to Netlify
 2. Set build command: `npm run build`
 3. Set publish directory: `dist`
-4. Deploy!
+4. Ensure `_redirects` file is copied to `dist` folder
+5. Deploy!
+
+**Troubleshooting:**
+- If 404 errors persist, check that `_redirects` file is in the `dist` folder
+- Verify build settings in Netlify dashboard
+- Check build logs for any errors
 
 ### Other Platforms
 
